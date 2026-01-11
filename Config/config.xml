@@ -6,7 +6,7 @@
 
     <services>
         <!-- MCP Server Command - uses standard Symfony Command with DI (no container awareness) -->
-        <service id="TheliaMcp\Command\McpServerCommand" class="TheliaMcp\Command\McpServerCommand" autoconfigure="true">
+        <service id="TheliaMcp\Command\McpServerCommand" class="TheliaMcp\Command\McpServerCommand">
             <tag name="console.command"/>
         </service>
     </services>

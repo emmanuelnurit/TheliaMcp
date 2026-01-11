@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<database defaultIdMethod="native" name="TheliaMain"
+          xmlns="http://www.propelorm.org/schema/1.1"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.propelorm.org/schema/1.1
+          http://www.propelorm.org/schemas/1.1/database.xsd">
+
+    <!-- API Keys for HTTP authentication -->
+    <table name="thelia_mcp_api_key" namespace="TheliaMcp\Model">
+        <column name="id" type="INTEGER" primaryKey="true" autoIncrement="true"/>
+        <column name="name" type="VARCHAR" size="255" required="true"/>
+        <column name="key_hash" type="VARCHAR" size="255" required="true"/>
+        <column name="key_prefix" type="VARCHAR" size="20" required="true"/>
+        <column name="permissions" type="CLOB" required="true"/>
+        <column name="rate_limit" type="INTEGER" default="100"/>
+        <column name="is_active" type="BOOLEAN" default="true"/>
+        <column name="last_used_at" type="TIMESTAMP" required="false"/>
+        <column name="created_at" type="TIMESTAMP"/>
+        <column name="updated_at" type="TIMESTAMP"/>
+
+        <behavior name="timestampable"/>
+
+        <index name="idx_mcp_api_key_prefix">
+            <index-column name="key_prefix"/>
+        </index>
+    </table>
+
+    <!-- Request logs -->
+    <table name="thelia_mcp_log" namespace="TheliaMcp\Model">
+        <column name="id" type="INTEGER" primaryKey="true" autoIncrement="true"/>
+        <column name="api_key_id" type="INTEGER" required="false"/>
+        <column name="transport" type="VARCHAR" size="20" required="true"/>
+        <column name="method" type="VARCHAR" size="50" required="true"/>
+        <column name="tool_name" type="VARCHAR" size="100" required="false"/>
+        <column name="parameters" type="CLOB" required="false"/>
+        <column name="result_status" type="VARCHAR" size="20" required="true"/>
+        <column name="result_message" type="CLOB" required="false"/>
+        <column name="execution_time_ms" type="INTEGER" required="false"/>
+        <column name="created_at" type="TIMESTAMP"/>
+
+        <behavior name="timestampable">
+            <parameter name="disable_updated_at" value="true"/>
+        </behavior>
+
+        <foreign-key foreignTable="thelia_mcp_api_key" onDelete="SET NULL">
+            <reference local="api_key_id" foreign="id"/>
+        </foreign-key>
+
+        <index name="idx_mcp_log_created">
+            <index-column name="created_at"/>
+        </index>
+        <index name="idx_mcp_log_tool">
+            <index-column name="tool_name"/>
+        </index>
+    </table>
+
+</database>
